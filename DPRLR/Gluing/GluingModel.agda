@@ -1,11 +1,11 @@
-open import Cubical.Foundations.Prelude using (Level ; ℓ-suc ; ℓ-max ; _,_ ; cong)
+open import Cubical.Foundations.Prelude using (Level ; ℓ-suc ; ℓ-max ; _,_)
 
 open import DPRLR.Object.Model.Model
 open import DPRLR.Object.Model.Morphism.Base using (SimpleMorphism)
 
 module DPRLR.Gluing.GluingModel {ℓS ℓM : Level} (𝓜 : SimpleCwF ℓS ℓM) where
   open import DPRLR.Gluing.LogicalRelations.Judgment 𝓜 public
-    using (GluCtx ; GluSub ; GluSub-isPreorder ; GluTy ; GluTm ; GluTm-isPreorder)
+    using (GluCtx ; GluSub ; GluSub-isPreorder ; GluTy ; GluTm ; GluTm-isPreorder ; _° ; _∙ ; contravariant)
 
   open import DPRLR.Gluing.LogicalRelations.Substitution 𝓜 public
     using
@@ -92,24 +92,24 @@ module DPRLR.Gluing.GluingModel {ℓS ℓM : Level} (𝓜 : SimpleCwF ℓS ℓM)
     → SimpleMorphism 𝓐 GluingCwF → SimpleMorphism 𝓐 𝓜
   projectGluingMorphism f = record
     { sorts = record
-      { Tyᶠ = λ A → GluTy.A° (F.Tyᶠ A) ; Ctxᶠ = λ Γ → GluCtx.Γ° (F.Ctxᶠ Γ)
-      ; Boolᶠ = cong GluTy.A° F.Boolᶠ ; ×ᶠ = λ A B → cong GluTy.A° (F.×ᶠ A B)
-      ; ⇒ᶠ = λ A B → cong GluTy.A° (F.⇒ᶠ A B)
-      ; εᶠ = cong GluCtx.Γ° F.εᶠ ; ▷ᶠ = λ Γ A → cong GluCtx.Γ° (F.▷ᶠ Γ A) }
+      { Tyᶠ = λ A → F.Tyᶠ A ° ; Ctxᶠ = λ Γ → F.Ctxᶠ Γ °
+      ; Boolᶠ = λ i → F.Boolᶠ i ° ; ×ᶠ = λ A B i → F.×ᶠ A B i °
+      ; ⇒ᶠ = λ A B i → F.⇒ᶠ A B i °
+      ; εᶠ = λ i → F.εᶠ i ° ; ▷ᶠ = λ Γ A i → F.▷ᶠ Γ A i ° }
     ; over = record
-      { Subᶠ = λ σ → GluSub.σ° (F.Subᶠ σ) ; Tmᶠ = λ t → GluTm.M° (F.Tmᶠ t)
-      ; idᶠ = cong GluSub.σ° F.idᶠ ; ∘ᶠ = λ τ σ → cong GluSub.σ° (F.∘ᶠ τ σ)
-      ; ε-subᶠ = λ i → GluSub.σ° (F.ε-subᶠ i)
-      ; pᶠ = λ i → GluSub.σ° (F.pᶠ i) ; qᶠ = λ i → GluTm.M° (F.qᶠ i)
-      ; ⟨⟩ᶠ = λ σ t i → GluSub.σ° (F.⟨⟩ᶠ σ t i)
-      ; []ᶠ = λ t σ → cong GluTm.M° (F.[]ᶠ t σ)
-      ; trueᶠ = λ i → GluTm.M° (F.trueᶠ i) ; falseᶠ = λ i → GluTm.M° (F.falseᶠ i)
-      ; ifᶠ = λ b t u → cong GluTm.M° (F.ifᶠ b t u)
-      ; pairᶠ = λ t u i → GluTm.M° (F.pairᶠ t u i)
-      ; fstᶠ = λ t → cong GluTm.M° (F.fstᶠ t)
-      ; sndᶠ = λ t → cong GluTm.M° (F.sndᶠ t)
-      ; lamᶠ = λ t i → GluTm.M° (F.lamᶠ t i)
-      ; appᶠ = λ t u → cong GluTm.M° (F.appᶠ t u)
+      { Subᶠ = λ σ → F.Subᶠ σ ° ; Tmᶠ = λ t → F.Tmᶠ t °
+      ; idᶠ = λ i → F.idᶠ i ° ; ∘ᶠ = λ τ σ i → F.∘ᶠ τ σ i °
+      ; ε-subᶠ = λ i → F.ε-subᶠ i °
+      ; pᶠ = λ i → F.pᶠ i ° ; qᶠ = λ i → F.qᶠ i °
+      ; ⟨⟩ᶠ = λ σ t i → F.⟨⟩ᶠ σ t i °
+      ; []ᶠ = λ t σ i → F.[]ᶠ t σ i °
+      ; trueᶠ = λ i → F.trueᶠ i ° ; falseᶠ = λ i → F.falseᶠ i °
+      ; ifᶠ = λ b t u i → F.ifᶠ b t u i °
+      ; pairᶠ = λ t u i → F.pairᶠ t u i °
+      ; fstᶠ = λ t i → F.fstᶠ t i °
+      ; sndᶠ = λ t i → F.sndᶠ t i °
+      ; lamᶠ = λ t i → F.lamᶠ t i °
+      ; appᶠ = λ t u i → F.appᶠ t u i °
       }
     }
     where module F = SimpleMorphism f

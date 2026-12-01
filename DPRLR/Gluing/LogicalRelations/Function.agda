@@ -19,12 +19,12 @@ module DPRLR.Gluing.LogicalRelations.Function
 
   FUN∙ :
     (A B : GluTy)
-    → ⌞ Tmₘ εₘ (GluTy.A° A ⇒ₘ GluTy.A° B) ⌟
+    → ⌞ Tmₘ εₘ (A ° ⇒ₘ B °) ⌟
     → Type ℓM
   FUN∙ A B F =
-    (M° : ⌞ Tmₘ εₘ (GluTy.A° A) ⌟)
-    → ⌞ GluTy.A∙ A M° ⌟
-    → ⌞ GluTy.A∙ B (appₘ F M°) ⌟
+    (M° : ⌞ Tmₘ εₘ (A °) ⌟)
+    → ⌞ (A ∙) M° ⌟
+    → ⌞ (B ∙) (appₘ F M°) ⌟
 
   FUN-contravariant :
     (A B : GluTy)
@@ -34,15 +34,15 @@ module DPRLR.Gluing.LogicalRelations.Function
       contravariant-Π λ _ →
         contravariant-reindex
           (λ F → appₘ F M°)
-          (GluTy.cA B)
+          (B .contravariant)
 
   FUN :
     (A B : GluTy)
     → GluTy
-  GluTy.A° (FUN A B) = GluTy.A° A ⇒ₘ GluTy.A° B
-  GluTy.A∙ (FUN A B) F = FUN∙ A B F ,
-    isSetΠ2 λ M° _ → str (GluTy.A∙ B (appₘ F M°))
-  GluTy.cA (FUN A B) = FUN-contravariant A B
+  FUN A B ° = A ° ⇒ₘ B °
+  (FUN A B ∙) F = FUN∙ A B F ,
+    isSetΠ2 λ M° _ → str ((B ∙) (appₘ F M°))
+  (FUN A B) .contravariant = FUN-contravariant A B
 
   APP₀ : (A B : GluTy)
     → GluTm₀ (FUN A B) → GluTm₀ A → GluTm₀ B
@@ -50,23 +50,23 @@ module DPRLR.Gluing.LogicalRelations.Function
 
   APP : {Γ : GluCtx} {A B : GluTy}
     → GluTm Γ (FUN A B) → GluTm Γ A → GluTm Γ B
-  GluTm.M° (APP F M) = appₘ (GluTm.M° F) (GluTm.M° M)
-  GluTm.M∙ (APP {B = B} F M) γ γ∙ =
-    subst (λ x → ⌞ GluTy.A∙ B x ⌟) (sym (app[]ₘ (GluTm.M° F) (GluTm.M° M) γ))
-      (GluTm.M∙ F γ γ∙ (GluTm.M° M [ γ ]Tmₘ) (GluTm.M∙ M γ γ∙))
+  APP F M ° = appₘ (F °) (M °)
+  (APP {B = B} F M ∙) γ° γ∙ =
+    subst (λ x → ⌞ (B ∙) x ⌟) (sym (app[]ₘ (F °) (M °) γ°))
+      ((F ∙) γ° γ∙ ((M °) [ γ° ]Tmₘ) ((M ∙) γ° γ∙))
 
   APP[]₀ : {Γ : GluCtx} {A B : GluTy}
     (F : GluTm Γ (FUN A B)) (M : GluTm Γ A) (γ : GluSub₀ Γ)
     → (APP {A = A} {B = B} F M) [ γ ]Tm₀ ≡ APP₀ A B (F [ γ ]Tm₀) (M [ γ ]Tm₀)
-  APP[]₀ {A = A} {B = B} F M (γ , γ∙) = sym
-    (ΣPathP-subst (λ x → ⌞ GluTy.A∙ B x ⌟) (sym (app[]ₘ (GluTm.M° F) (GluTm.M° M) γ))
-      (GluTm.M∙ F γ γ∙ (GluTm.M° M [ γ ]Tmₘ) (GluTm.M∙ M γ γ∙)))
+  APP[]₀ {A = A} {B = B} F M (γ° , γ∙) = sym
+    (ΣPathP-subst (λ x → ⌞ (B ∙) x ⌟) (sym (app[]ₘ (F °) (M °) γ°))
+      ((F ∙) γ° γ∙ ((M °) [ γ° ]Tmₘ) ((M ∙) γ° γ∙)))
 
   APP[] : {Γ Δ : GluCtx} {A B : GluTy}
     (F : GluTm Δ (FUN A B)) (M : GluTm Δ A) (σ : GluSub Γ Δ)
     → (APP {A = A} {B = B} F M) [ σ ]Tmᵍ ≡ APP {A = A} {B = B} (F [ σ ]Tmᵍ) (M [ σ ]Tmᵍ)
   APP[] {A = A} {B = B} F M σ =
-    GluTm-ext (app[]ₘ (GluTm.M° F) (GluTm.M° M) (GluSub.σ° σ)) λ γ →
+    GluTm-ext (app[]ₘ (F °) (M °) (σ °)) λ γ →
         ((APP {A = A} {B = B} F M) [ σ ]Tmᵍ) [ γ ]Tm₀
       ≡⟨ Tm-∘₀ (APP {A = A} {B = B} F M) σ γ ⟩
         (APP {A = A} {B = B} F M) [ σ ∘₀ γ ]Tm₀
@@ -80,17 +80,17 @@ module DPRLR.Gluing.LogicalRelations.Function
 
   LAM : {Γ : GluCtx} {A B : GluTy}
     → GluTm (Γ ▷ᵍ A) B → GluTm Γ (FUN A B)
-  GluTm.M° (LAM N) = lamₘ (GluTm.M° N)
-  GluTm.M∙ (LAM {Γ = Γ} {A = A} {B = B} N) γ γ∙ m m∙ =
-    contravariant-transport (GluTy.cA B) (β⇒-substₘ (GluTm.M° N) γ m)
-      (snd (N [ ⟨_,_⟩₀ {Γ = Γ} {A = A} (γ , γ∙) (m , m∙) ]Tm₀))
+  LAM N ° = lamₘ (N °)
+  (LAM {Γ = Γ} {A = A} {B = B} N ∙) γ° γ∙ m m∙ =
+    contravariant-transport (B .contravariant) (β⇒-substₘ (N °) γ° m)
+      (snd (N [ ⟨_,_⟩₀ {Γ = Γ} {A = A} (γ° , γ∙) (m , m∙) ]Tm₀))
 
   LAM[] : {Γ Δ : GluCtx} {A B : GluTy}
     (N : GluTm (Δ ▷ᵍ A) B) (σ : GluSub Γ Δ)
     → (LAM {Γ = Δ} {A = A} {B = B} N) [ σ ]Tmᵍ
       ≡ LAM {Γ = Γ} {A = A} {B = B} (N [ liftᵍ {A = A} σ ]Tmᵍ)
   LAM[] {Γ = Γ} {Δ = Δ} {A = A} {B = B} N σ =
-    GluTm-ext (lam[]ₘ (GluTm.M° N) (GluSub.σ° σ)) λ γ →
+    GluTm-ext (lam[]ₘ (N °) (σ °)) λ γ →
         ((LAM {Γ = Δ} {A = A} {B = B} N) [ σ ]Tmᵍ) [ γ ]Tm₀
       ≡⟨ Tm-∘₀ (LAM {Γ = Δ} {A = A} {B = B} N) σ γ ⟩
         (LAM {Γ = Δ} {A = A} {B = B} N) [ σ ∘₀ γ ]Tm₀
@@ -114,31 +114,31 @@ module DPRLR.Gluing.LogicalRelations.Function
 
     naturality : (γ : GluSub₀ Γ)
       → (LAM {Γ = Δ} {A = A} {B = B} N) [ σ ∘₀ γ ]Tm₀ ≡ (LAM {Γ = Γ} {A = A} {B = B} Nσ) [ γ ]Tm₀
-    naturality (γ , γ∙) = ΣPathP (base , λ i m m∙ →
-      contravariant-transport-cong (GluTy.cA B) (tm-thinₘ εₘ (GluTy.A° B))
-        (cong (λ f → appₘ f m) base) (cong fst (sym (body-path (γ , γ∙) (m , m∙))))
-        (β⇒-substₘ (GluTm.M° N) (GluSub.σ° σ ∘ₘ γ) m)
-        (β⇒-substₘ (GluTm.M° Nσ) γ m)
-        (λ j → snd (body-path (γ , γ∙) (m , m∙) (~ j))) i)
+    naturality (γ° , γ∙) = ΣPathP (base , λ i m m∙ →
+      contravariant-transport-cong (B .contravariant) (tm-thinₘ εₘ (B °))
+        (cong (λ f → appₘ f m) base) (cong fst (sym (body-path (γ° , γ∙) (m , m∙))))
+        (β⇒-substₘ (N °) ((σ °) ∘ₘ γ°) m)
+        (β⇒-substₘ (Nσ °) γ° m)
+        (λ j → snd (body-path (γ° , γ∙) (m , m∙) (~ j))) i)
       where
-      base : lamₘ (GluTm.M° N) [ GluSub.σ° σ ∘ₘ γ ]Tmₘ
-        ≡ lamₘ (GluTm.M° Nσ) [ γ ]Tmₘ
+      base : lamₘ (N °) [ (σ °) ∘ₘ γ° ]Tmₘ
+        ≡ lamₘ (Nσ °) [ γ° ]Tmₘ
       base =
-          lamₘ (GluTm.M° N) [ GluSub.σ° σ ∘ₘ γ ]Tmₘ
-        ≡⟨ sym (Tm-∘ₘ (lamₘ (GluTm.M° N)) (GluSub.σ° σ) γ) ⟩
-          (lamₘ (GluTm.M° N) [ GluSub.σ° σ ]Tmₘ) [ γ ]Tmₘ
-        ≡⟨ cong (_[ γ ]Tmₘ) (lam[]ₘ (GluTm.M° N) (GluSub.σ° σ)) ⟩
-          lamₘ (GluTm.M° Nσ) [ γ ]Tmₘ
+          lamₘ (N °) [ (σ °) ∘ₘ γ° ]Tmₘ
+        ≡⟨ sym (Tm-∘ₘ (lamₘ (N °)) (σ °) γ°) ⟩
+          (lamₘ (N °) [ σ ° ]Tmₘ) [ γ° ]Tmₘ
+        ≡⟨ cong (_[ γ° ]Tmₘ) (lam[]ₘ (N °) (σ °)) ⟩
+          lamₘ (Nσ °) [ γ° ]Tmₘ
         ∎
 
   FUN-preserves-β : {Γ : GluCtx} {A B : GluTy}
     (N : GluTm (Γ ▷ᵍ A) B) (M : GluTm Γ A)
     → APP {A = A} {B = B} (LAM {Γ = Γ} {A = A} {B = B} N) M ≤ N [ ⟨ idᵍ Γ , M ⟩ᵍ ]Tmᵍ
   FUN-preserves-β {Γ} {A} {B} N M =
-    GluTm-hom (β⇒ₘ (GluTm.M° N) (GluTm.M° M)) λ γ →
+    GluTm-hom (β⇒ₘ (N °) (M °)) λ γ →
       subst2 _≤_ (sym (APP[]₀ {A = A} {B = B} (LAM {Γ = Γ} {A = A} {B = B} N) M γ)) (sym (contractum γ))
-        (Σ≤ (β⇒-substₘ (GluTm.M° N) (fst γ) (fst (M [ γ ]Tm₀)))
-          (contravariant-universal-from (GluTy.cA B) refl))
+        (Σ≤ (β⇒-substₘ (N °) (fst γ) (fst (M [ γ ]Tm₀)))
+          (contravariant-universal-from (B .contravariant) refl))
     where
     contractum : (γ : GluSub₀ Γ)
       → (N [ ⟨ idᵍ Γ , M ⟩ᵍ ]Tmᵍ) [ γ ]Tm₀
@@ -175,24 +175,23 @@ module DPRLR.Gluing.LogicalRelations.Function
 
   FUN-preserves-η : {Γ : GluCtx} {A B : GluTy}
     (F : GluTm Γ (FUN A B)) → LAM {Γ = Γ} {A = A} {B = B} (FUNη-body {A = A} {B = B} F) ≤ F
-  FUN-preserves-η {Γ = Γ} {A = A} {B = B} F = ≤ᵍ→≤ record
-    { r° = η⇒ₘ (GluTm.M° F)
-    ; r∙ = λ γ γ∙ →
-        HomPΠ {P = λ f m → ⌞ GluTy.A∙ A m ⌟ → ⌞ GluTy.A∙ B (appₘ f m) ⌟} λ m →
-          HomPΠ {P = λ f _ → ⌞ GluTy.A∙ B (appₘ f m) ⌟} λ m∙ →
-            contravariant-universal-from (contravariant-reindex (λ f → appₘ f m) (GluTy.cA B))
-              (pointwise γ γ∙ m m∙)
-    }
+  FUN-preserves-η {Γ = Γ} {A = A} {B = B} F =
+    GluTm-hom (η⇒ₘ (F °)) λ (γ° , γ∙) →
+      Σ≤ (hom-map (λ f → f [ γ° ]Tmₘ) (η⇒ₘ (F °)))
+        (HomPΠ-funExt {P = λ f m → ⌞ (A ∙) m ⌟ → ⌞ (B ∙) (appₘ f m) ⌟} λ m →
+          HomPΠ-funExt {P = λ f _ → ⌞ (B ∙) (appₘ f m) ⌟} λ m∙ →
+            contravariant-universal-from (contravariant-reindex (λ f → appₘ f m) (B .contravariant))
+              (pointwise γ° γ∙ m m∙))
     where
-    pointwise : (γ : ⌞ Subₘ εₘ (GluCtx.Γ° Γ) ⌟) (γ∙ : ⌞ GluCtx.Γ∙ Γ γ ⌟)
-      (m : ⌞ Tmₘ εₘ (GluTy.A° A) ⌟) (m∙ : ⌞ GluTy.A∙ A m ⌟)
-      → GluTm.M∙ (LAM {Γ = Γ} {A = A} {B = B} (FUNη-body {A = A} {B = B} F)) γ γ∙ m m∙
-        ≡ contravariant-transport (GluTy.cA B)
-            (hom-map (λ f → appₘ (f [ γ ]Tmₘ) m) (η⇒ₘ (GluTm.M° F)))
-            (GluTm.M∙ F γ γ∙ m m∙)
-    pointwise γ γ∙ m m∙ =
-      contravariant-transport-cong (GluTy.cA B) (tm-thinₘ εₘ (GluTy.A° B))
-        refl (cong fst (FUNη-body[]₀ {A = A} {B = B} F (γ , γ∙) (m , m∙)))
-        (β⇒-substₘ (GluTm.M° (FUNη-body {A = A} {B = B} F)) γ m)
-        (hom-map (λ f → appₘ (f [ γ ]Tmₘ) m) (η⇒ₘ (GluTm.M° F)))
-        (λ i → snd (FUNη-body[]₀ {A = A} {B = B} F (γ , γ∙) (m , m∙) i))
+    pointwise : (γ° : ⌞ Subₘ εₘ (Γ °) ⌟) (γ∙ : ⌞ (Γ ∙) γ° ⌟)
+      (m : ⌞ Tmₘ εₘ (A °) ⌟) (m∙ : ⌞ (A ∙) m ⌟)
+      → (LAM {Γ = Γ} {A = A} {B = B} (FUNη-body {A = A} {B = B} F) ∙) γ° γ∙ m m∙
+        ≡ contravariant-transport (B .contravariant)
+            (hom-map (λ f → appₘ (f [ γ° ]Tmₘ) m) (η⇒ₘ (F °)))
+            ((F ∙) γ° γ∙ m m∙)
+    pointwise γ° γ∙ m m∙ =
+      contravariant-transport-cong (B .contravariant) (tm-thinₘ εₘ (B °))
+        refl (cong fst (FUNη-body[]₀ {A = A} {B = B} F (γ° , γ∙) (m , m∙)))
+        (β⇒-substₘ (FUNη-body {A = A} {B = B} F °) γ° m)
+        (hom-map (λ f → appₘ (f [ γ° ]Tmₘ) m) (η⇒ₘ (F °)))
+        (λ i → snd (FUNη-body[]₀ {A = A} {B = B} F (γ° , γ∙) (m , m∙) i))

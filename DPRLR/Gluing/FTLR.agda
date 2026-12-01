@@ -27,15 +27,15 @@ private
 
 bool-canonicityᴾ : (M : Tmᴾ ε Bool) → Σ Bool₂ (λ b → M ≤ ⌜ b ⌝)
 bool-canonicityᴾ M = subst BOOL∙
-  ( GluTm.M° glued [ idᴾ ]Tmᴾ
-  ≡⟨ Tmᴾ-id (GluTm.M° glued) ⟩
-    GluTm.M° glued
+  ( glued ° [ idᴾ ]Tmᴾ
+  ≡⟨ Tmᴾ-id (glued °) ⟩
+    glued °
   ≡⟨ cong (λ f → closedBool f M) (snd ftlr-section) ⟩
     closedBool (identityMorphism SyntaxModel) M
   ≡⟨ transportRefl M ⟩
     M
   ∎)
-  (GluTm.M∙ glued idᴾ tt*)
+  ((glued ∙) idᴾ tt*)
   where
   module I = SimpleMorphism (fst ftlr-section)
     

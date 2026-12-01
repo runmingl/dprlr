@@ -150,6 +150,16 @@ contravariant-discrete :
 contravariant-discrete d .contravariant-lift f v =
   hom-to-isContr d v
 
+contravariant-discrete-family :
+  {A : Type ℓ} {C : A → Type ℓ'}
+  → isDiscrete A → ((a : A) → isDiscrete (C a))
+  → isContravariant C
+contravariant-discrete-family {C = C} d fibers .contravariant-lift {x} {y} f v =
+  subst
+    (λ xf → isContr (Σ (C (fst xf)) (λ u → C ⊢ u ≤[ snd xf ] v)))
+    (isContr→isProp (hom-to-isContr d y) (y , hom-refl y) (x , f))
+    (hom-to-isContr (fibers y) v)
+
 contravariant-Unit :
   {A : Type ℓ}
   → isContravariant (λ (_ : A) → Unit* {ℓ'})
@@ -206,7 +216,7 @@ contravariant-Π :
 contravariant-Π {C = C} c .contravariant-lift f v =
   isContrRetract
     (λ { (u , q) x → u x , HomPΠ-funExt⁻ {P = C} {h = f} q x })
-    (λ w → (λ x → w x .fst) , HomPΠ {P = C} {h = f} (λ x → w x .snd))
+    (λ w → (λ x → w x .fst) , HomPΠ-funExt {P = C} {h = f} (λ x → w x .snd))
     (λ { (u , q) → refl })
     (isContrΠ (λ x → contravariant-lift (c x) f (v x)))
 

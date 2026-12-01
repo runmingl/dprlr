@@ -25,51 +25,51 @@ module DPRLR.Gluing.LogicalRelations.Substitution
   infixl 40 _[_]Tmᵍ
 
   εᵍ : GluCtx
-  GluCtx.Γ° εᵍ = εₘ
-  GluCtx.Γ∙ εᵍ _ = Unit* , isSetUnit*
-  GluCtx.cΓ εᵍ = contravariant-Unit
+  εᵍ ° = εₘ
+  (εᵍ ∙) _ = Unit* , isSetUnit*
+  εᵍ .contravariant = contravariant-Unit
 
   ε-subᵍ : {Γ : GluCtx} → GluSub Γ εᵍ
-  GluSub.σ° ε-subᵍ = ε-subₘ
-  GluSub.σ∙ ε-subᵍ _ _ = tt*
+  ε-subᵍ ° = ε-subₘ
+  (ε-subᵍ ∙) _ _ = tt*
 
   εηᵍ :
     {Γ : GluCtx}
     (σ : GluSub Γ εᵍ)
     → σ ≡ ε-subᵍ
-  GluSub.σ° (εηᵍ σ i) =
-    εηₘ (GluSub.σ° σ) i
-  GluSub.σ∙ (εηᵍ σ i) γ° γ∙ =
-    isPropUnit* (GluSub.σ∙ σ γ° γ∙) tt* i
+  εηᵍ σ i ° =
+    εηₘ (σ °) i
+  (εηᵍ σ i ∙) γ° γ∙ =
+    isPropUnit* ((σ ∙) γ° γ∙) tt* i
 
   idᵍ : (Γ : GluCtx) → GluSub Γ Γ
-  GluSub.σ° (idᵍ Γ) = idₘ
-  GluSub.σ∙ (idᵍ Γ) γ° γ∙ =
-    subst (λ x → ⌞ GluCtx.Γ∙ Γ x ⌟) (sym (id-leftₘ γ°)) γ∙
+  idᵍ Γ ° = idₘ
+  (idᵍ Γ ∙) γ° γ∙ =
+    subst (λ x → ⌞ (Γ ∙) x ⌟) (sym (id-leftₘ γ°)) γ∙
 
   _∘ᵍ_ : {Γ Δ Θ : GluCtx} → GluSub Θ Δ → GluSub Γ Θ → GluSub Γ Δ
-  GluSub.σ° (τ ∘ᵍ σ) = GluSub.σ° τ ∘ₘ GluSub.σ° σ
-  GluSub.σ∙ (_∘ᵍ_ {Δ = Δ} τ σ) γ° γ∙ =
-    subst (λ x → ⌞ GluCtx.Γ∙ Δ x ⌟)
-      (sym (∘-assocₘ (GluSub.σ° τ) (GluSub.σ° σ) γ°))
-      (GluSub.σ∙ τ
-        (GluSub.σ° σ ∘ₘ γ°)
-        (GluSub.σ∙ σ γ° γ∙))
+  (τ ∘ᵍ σ) ° = τ ° ∘ₘ σ °
+  (_∘ᵍ_ {Δ = Δ} τ σ ∙) γ° γ∙ =
+    subst (λ x → ⌞ (Δ ∙) x ⌟)
+      (sym (∘-assocₘ (τ °) (σ °) γ°))
+      ((τ ∙)
+        ((σ °) ∘ₘ γ°)
+        ((σ ∙) γ° γ∙))
 
   id-left₀ : (Γ : GluCtx) (γ : GluSub₀ Γ) → idᵍ Γ ∘₀ γ ≡ γ
-  id-left₀ Γ (γ , γ∙) =
-    sym (ΣPathP-subst (λ x → ⌞ GluCtx.Γ∙ Γ x ⌟) (sym (id-leftₘ γ)) γ∙)
+  id-left₀ Γ (γ° , γ∙) =
+    sym (ΣPathP-subst (λ x → ⌞ (Γ ∙) x ⌟) (sym (id-leftₘ γ°)) γ∙)
 
   ∘-assoc₀ : {Γ Δ Θ : GluCtx}
     (τ : GluSub Θ Δ) (σ : GluSub Γ Θ) (γ : GluSub₀ Γ)
     → (τ ∘ᵍ σ) ∘₀ γ ≡ τ ∘₀ (σ ∘₀ γ)
-  ∘-assoc₀ {Δ = Δ} τ σ (γ , γ∙) =
-    sym (ΣPathP-subst (λ x → ⌞ GluCtx.Γ∙ Δ x ⌟)
-      (sym (∘-assocₘ (GluSub.σ° τ) (GluSub.σ° σ) γ))
-      (GluSub.σ∙ τ _ (GluSub.σ∙ σ γ γ∙)))
+  ∘-assoc₀ {Δ = Δ} τ σ (γ° , γ∙) =
+    sym (ΣPathP-subst (λ x → ⌞ (Δ ∙) x ⌟)
+      (sym (∘-assocₘ (τ °) (σ °) γ°))
+      ((τ ∙) _ ((σ ∙) γ° γ∙)))
 
   id-leftᵍ : {Γ Δ : GluCtx} (σ : GluSub Γ Δ) → idᵍ Δ ∘ᵍ σ ≡ σ
-  id-leftᵍ {Δ = Δ} σ = GluSub-ext (id-leftₘ (GluSub.σ° σ)) λ γ →
+  id-leftᵍ {Δ = Δ} σ = GluSub-ext (id-leftₘ (σ °)) λ γ →
       (idᵍ Δ ∘ᵍ σ) ∘₀ γ
     ≡⟨ ∘-assoc₀ (idᵍ Δ) σ γ ⟩
       idᵍ Δ ∘₀ (σ ∘₀ γ)
@@ -78,7 +78,7 @@ module DPRLR.Gluing.LogicalRelations.Substitution
     ∎
 
   id-rightᵍ : {Γ Δ : GluCtx} (σ : GluSub Γ Δ) → σ ∘ᵍ idᵍ Γ ≡ σ
-  id-rightᵍ {Γ = Γ} σ = GluSub-ext (id-rightₘ (GluSub.σ° σ)) λ γ →
+  id-rightᵍ {Γ = Γ} σ = GluSub-ext (id-rightₘ (σ °)) λ γ →
       (σ ∘ᵍ idᵍ Γ) ∘₀ γ
     ≡⟨ ∘-assoc₀ σ (idᵍ Γ) γ ⟩
       σ ∘₀ (idᵍ Γ ∘₀ γ)
@@ -90,7 +90,7 @@ module DPRLR.Gluing.LogicalRelations.Substitution
     (ρ : GluSub Θ Ξ) (τ : GluSub Δ Θ) (σ : GluSub Γ Δ)
     → (ρ ∘ᵍ τ) ∘ᵍ σ ≡ ρ ∘ᵍ (τ ∘ᵍ σ)
   ∘-assocᵍ ρ τ σ =
-    GluSub-ext (∘-assocₘ (GluSub.σ° ρ) (GluSub.σ° τ) (GluSub.σ° σ)) λ γ →
+    GluSub-ext (∘-assocₘ (ρ °) (τ °) (σ °)) λ γ →
         ((ρ ∘ᵍ τ) ∘ᵍ σ) ∘₀ γ
       ≡⟨ ∘-assoc₀ (ρ ∘ᵍ τ) σ γ ⟩
         (ρ ∘ᵍ τ) ∘₀ (σ ∘₀ γ)
@@ -107,25 +107,24 @@ module DPRLR.Gluing.LogicalRelations.Substitution
     → GluTm Δ A
     → GluSub Γ Δ
     → GluTm Γ A
-  GluTm.M° (M [ σ ]Tmᵍ) =
-    GluTm.M° M [ GluSub.σ° σ ]Tmₘ
-  GluTm.M∙ (_[_]Tmᵍ {A = A} M σ) γ° γ∙ =
-    subst (λ x → ⌞ GluTy.A∙ A x ⌟)
-      (sym (Tm-∘ₘ (GluTm.M° M) (GluSub.σ° σ) γ°))
-      (GluTm.M∙ M
-        (GluSub.σ° σ ∘ₘ γ°)
-        (GluSub.σ∙ σ γ° γ∙))
+  (M [ σ ]Tmᵍ) ° = M ° [ σ ° ]Tmₘ
+  (_[_]Tmᵍ {A = A} M σ ∙) γ° γ∙ =
+    subst (λ x → ⌞ (A ∙) x ⌟)
+      (sym (Tm-∘ₘ (M °) (σ °) γ°))
+      ((M ∙)
+        ((σ °) ∘ₘ γ°)
+        ((σ ∙) γ° γ∙))
 
   Tm-∘₀ : {Γ Δ : GluCtx} {A : GluTy}
     (t : GluTm Δ A) (σ : GluSub Γ Δ) (γ : GluSub₀ Γ)
     → (t [ σ ]Tmᵍ) [ γ ]Tm₀ ≡ t [ σ ∘₀ γ ]Tm₀
-  Tm-∘₀ {A = A} t σ (γ , γ∙) =
-    sym (ΣPathP-subst (λ x → ⌞ GluTy.A∙ A x ⌟) (sym (Tm-∘ₘ (GluTm.M° t) (GluSub.σ° σ) γ))
-      (GluTm.M∙ t _ (GluSub.σ∙ σ γ γ∙)))
+  Tm-∘₀ {A = A} t σ (γ° , γ∙) =
+    sym (ΣPathP-subst (λ x → ⌞ (A ∙) x ⌟) (sym (Tm-∘ₘ (t °) (σ °) γ°))
+      ((t ∙) _ ((σ ∙) γ° γ∙)))
 
   Tm-idᵍ : {Γ : GluCtx} {A : GluTy} (t : GluTm Γ A)
     → t [ idᵍ Γ ]Tmᵍ ≡ t
-  Tm-idᵍ {Γ = Γ} t = GluTm-ext (Tm-idₘ (GluTm.M° t)) λ γ →
+  Tm-idᵍ {Γ = Γ} t = GluTm-ext (Tm-idₘ (t °)) λ γ →
       (t [ idᵍ Γ ]Tmᵍ) [ γ ]Tm₀
     ≡⟨ Tm-∘₀ t (idᵍ Γ) γ ⟩
       t [ idᵍ Γ ∘₀ γ ]Tm₀
@@ -137,7 +136,7 @@ module DPRLR.Gluing.LogicalRelations.Substitution
     (t : GluTm Θ A) (τ : GluSub Δ Θ) (σ : GluSub Γ Δ)
     → (t [ τ ]Tmᵍ) [ σ ]Tmᵍ ≡ t [ τ ∘ᵍ σ ]Tmᵍ
   Tm-∘ᵍ t τ σ =
-    GluTm-ext (Tm-∘ₘ (GluTm.M° t) (GluSub.σ° τ) (GluSub.σ° σ)) λ γ →
+    GluTm-ext (Tm-∘ₘ (t °) (τ °) (σ °)) λ γ →
         ((t [ τ ]Tmᵍ) [ σ ]Tmᵍ) [ γ ]Tm₀
       ≡⟨ Tm-∘₀ (t [ τ ]Tmᵍ) σ γ ⟩
         (t [ τ ]Tmᵍ) [ σ ∘₀ γ ]Tm₀
@@ -150,44 +149,44 @@ module DPRLR.Gluing.LogicalRelations.Substitution
       ∎
 
   _▷ᵍ_ : GluCtx → GluTy → GluCtx
-  GluCtx.Γ° (Γ ▷ᵍ A) =
-    GluCtx.Γ° Γ ▷ₘ GluTy.A° A
-  GluCtx.Γ∙ (Γ ▷ᵍ A) δ° .fst =
-    Σ ⌞ GluCtx.Γ∙ Γ (pₘ ∘ₘ δ°) ⌟
-      (λ _ → ⌞ GluTy.A∙ A (qₘ [ δ° ]Tmₘ) ⌟)
-  GluCtx.Γ∙ (Γ ▷ᵍ A) δ° .snd =
-    isSetΣ (str (GluCtx.Γ∙ Γ (pₘ ∘ₘ δ°)))
-      (λ _ → str (GluTy.A∙ A (qₘ [ δ° ]Tmₘ)))
-  GluCtx.cΓ (Γ ▷ᵍ A) =
+  (Γ ▷ᵍ A) ° =
+    Γ ° ▷ₘ A °
+  ((Γ ▷ᵍ A) ∙) δ° .fst =
+    Σ ⌞ (Γ ∙) (pₘ ∘ₘ δ°) ⌟
+      (λ _ → ⌞ (A ∙) (qₘ [ δ° ]Tmₘ) ⌟)
+  ((Γ ▷ᵍ A) ∙) δ° .snd =
+    isSetΣ (str ((Γ ∙) (pₘ ∘ₘ δ°)))
+      (λ _ → str ((A ∙) (qₘ [ δ° ]Tmₘ)))
+  (Γ ▷ᵍ A) .contravariant =
     contravariant-×
-      (contravariant-reindex (λ δ° → pₘ ∘ₘ δ°) (GluCtx.cΓ Γ))
-      (contravariant-reindex (λ δ° → qₘ [ δ° ]Tmₘ) (GluTy.cA A))
+      (contravariant-reindex (λ δ° → pₘ ∘ₘ δ°) (Γ .contravariant))
+      (contravariant-reindex (λ δ° → qₘ [ δ° ]Tmₘ) (A .contravariant))
 
   pᵍ : {Γ : GluCtx} {A : GluTy} → GluSub (Γ ▷ᵍ A) Γ
-  GluSub.σ° pᵍ = pₘ
-  GluSub.σ∙ pᵍ δ° δ∙ = fst δ∙
+  pᵍ ° = pₘ
+  (pᵍ ∙) δ° δ∙ = fst δ∙
 
   qᵍ : {Γ : GluCtx} {A : GluTy} → GluTm (Γ ▷ᵍ A) A
-  GluTm.M° qᵍ = qₘ
-  GluTm.M∙ qᵍ δ° δ∙ = snd δ∙
+  qᵍ ° = qₘ
+  (qᵍ ∙) δ° δ∙ = snd δ∙
 
   ⟨_,_⟩₀ : {Γ : GluCtx} {A : GluTy}
     → GluSub₀ Γ → GluTm₀ A → GluSub₀ (Γ ▷ᵍ A)
-  ⟨_,_⟩₀ {Γ} {A} (γ , γ∙) (t , t∙) = ⟨ γ , t ⟩ₘ
-    , subst (λ x → ⌞ GluCtx.Γ∙ Γ x ⌟) (sym (p-⟨⟩ₘ γ t)) γ∙
-    , subst (λ x → ⌞ GluTy.A∙ A x ⌟) (sym (q-⟨⟩ₘ γ t)) t∙
+  ⟨_,_⟩₀ {Γ} {A} (γ° , γ∙) (t , t∙) = ⟨ γ° , t ⟩ₘ
+    , subst (λ x → ⌞ (Γ ∙) x ⌟) (sym (p-⟨⟩ₘ γ° t)) γ∙
+    , subst (λ x → ⌞ (A ∙) x ⌟) (sym (q-⟨⟩ₘ γ° t)) t∙
 
   p-⟨⟩₀ : {Γ : GluCtx} {A : GluTy}
     (γ : GluSub₀ Γ) (t : GluTm₀ A)
     → pᵍ {Γ = Γ} {A = A} ∘₀ ⟨_,_⟩₀ {Γ = Γ} {A = A} γ t ≡ γ
-  p-⟨⟩₀ {Γ} (γ , γ∙) (t , t∙) =
-    sym (ΣPathP-subst (λ x → ⌞ GluCtx.Γ∙ Γ x ⌟) (sym (p-⟨⟩ₘ γ t)) γ∙)
+  p-⟨⟩₀ {Γ} (γ° , γ∙) (t , t∙) =
+    sym (ΣPathP-subst (λ x → ⌞ (Γ ∙) x ⌟) (sym (p-⟨⟩ₘ γ° t)) γ∙)
 
   q-⟨⟩₀ : {Γ : GluCtx} {A : GluTy}
     (γ : GluSub₀ Γ) (t : GluTm₀ A)
     → qᵍ {Γ = Γ} {A = A} [ ⟨_,_⟩₀ {Γ = Γ} {A = A} γ t ]Tm₀ ≡ t
-  q-⟨⟩₀ {Γ = Γ} {A = A} (γ , γ∙) (t , t∙) =
-    sym (ΣPathP-subst (λ x → ⌞ GluTy.A∙ A x ⌟) (sym (q-⟨⟩ₘ γ t)) t∙)
+  q-⟨⟩₀ {Γ = Γ} {A = A} (γ° , γ∙) (t , t∙) =
+    sym (ΣPathP-subst (λ x → ⌞ (A ∙) x ⌟) (sym (q-⟨⟩ₘ γ° t)) t∙)
 
   ▷η₀ : {Γ : GluCtx} {A : GluTy} (δ : GluSub₀ (Γ ▷ᵍ A))
     → ⟨_,_⟩₀ {Γ} {A} (pᵍ {Γ} {A} ∘₀ δ) (qᵍ {Γ} {A} [ δ ]Tm₀) ≡ δ
@@ -204,32 +203,32 @@ module DPRLR.Gluing.LogicalRelations.Substitution
         δ
       ∎
 
-    ctx : PathP (λ i → ⌞ GluCtx.Γ∙ Γ (pₘ ∘ₘ base i) ⌟)
-      (subst (λ x → ⌞ GluCtx.Γ∙ Γ x ⌟) (sym (p-⟨⟩ₘ (pₘ ∘ₘ δ) (qₘ [ δ ]Tmₘ))) (fst δ∙))
+    ctx : PathP (λ i → ⌞ (Γ ∙) (pₘ ∘ₘ base i) ⌟)
+      (subst (λ x → ⌞ (Γ ∙) x ⌟) (sym (p-⟨⟩ₘ (pₘ ∘ₘ δ) (qₘ [ δ ]Tmₘ))) (fst δ∙))
       (fst δ∙)
-    ctx = ΣPath→PathP (sub-setₘ εₘ (GluCtx.Γ° Γ)) (cong (pₘ ∘ₘ_) base)
+    ctx = ΣPath→PathP (sub-setₘ εₘ (Γ °)) (cong (pₘ ∘ₘ_) base)
       (p-⟨⟩₀ {Γ} {A} (pₘ ∘ₘ δ , fst δ∙) (qₘ [ δ ]Tmₘ , snd δ∙))
 
-    arg : PathP (λ i → ⌞ GluTy.A∙ A (qₘ [ base i ]Tmₘ) ⌟)
-      (subst (λ x → ⌞ GluTy.A∙ A x ⌟) (sym (q-⟨⟩ₘ (pₘ ∘ₘ δ) (qₘ [ δ ]Tmₘ))) (snd δ∙))
+    arg : PathP (λ i → ⌞ (A ∙) (qₘ [ base i ]Tmₘ) ⌟)
+      (subst (λ x → ⌞ (A ∙) x ⌟) (sym (q-⟨⟩ₘ (pₘ ∘ₘ δ) (qₘ [ δ ]Tmₘ))) (snd δ∙))
       (snd δ∙)
-    arg = ΣPath→PathP (tm-setₘ εₘ (GluTy.A° A)) (cong (qₘ [_]Tmₘ) base)
+    arg = ΣPath→PathP (tm-setₘ εₘ (A °)) (cong (qₘ [_]Tmₘ) base)
       (q-⟨⟩₀ {Γ} {A} (pₘ ∘ₘ δ , fst δ∙) (qₘ [ δ ]Tmₘ , snd δ∙))
 
   ⟨_,_⟩ᵍ : {Γ Δ : GluCtx} {A : GluTy}
     → GluSub Γ Δ → GluTm Γ A → GluSub Γ (Δ ▷ᵍ A)
-  GluSub.σ° ⟨ σ , t ⟩ᵍ = ⟨ GluSub.σ° σ , GluTm.M° t ⟩ₘ
-  GluSub.σ∙ (⟨_,_⟩ᵍ {Δ = Δ} {A = A} σ t) γ γ∙ =
-    subst (λ x → ⌞ GluCtx.Γ∙ (Δ ▷ᵍ A) x ⌟) (sym (⟨⟩-∘ₘ (GluSub.σ° σ) (GluTm.M° t) γ))
-      (snd (⟨_,_⟩₀ {Γ = Δ} {A = A} (σ ∘₀ (γ , γ∙)) (t [ γ , γ∙ ]Tm₀)))
+  ⟨ σ , t ⟩ᵍ ° = ⟨ (σ °) , (t °) ⟩ₘ
+  (⟨_,_⟩ᵍ {Δ = Δ} {A = A} σ t ∙) γ° γ∙ =
+    subst (λ x → ⌞ ((Δ ▷ᵍ A) ∙) x ⌟) (sym (⟨⟩-∘ₘ (σ °) (t °) γ°))
+      (snd (⟨_,_⟩₀ {Γ = Δ} {A = A} (σ ∘₀ (γ° , γ∙)) (t [ γ° , γ∙ ]Tm₀)))
 
   ⟨⟩-∘₀ : {Γ Δ : GluCtx} {A : GluTy}
     (σ : GluSub Γ Δ) (t : GluTm Γ A) (γ : GluSub₀ Γ)
     → ⟨ σ , t ⟩ᵍ ∘₀ γ ≡ ⟨_,_⟩₀ {Γ = Δ} {A = A} (σ ∘₀ γ) (t [ γ ]Tm₀)
-  ⟨⟩-∘₀ {Δ = Δ} {A = A} σ t (γ , γ∙) =
-    sym (ΣPathP-subst (λ x → ⌞ GluCtx.Γ∙ (Δ ▷ᵍ A) x ⌟)
-      (sym (⟨⟩-∘ₘ (GluSub.σ° σ) (GluTm.M° t) γ))
-      (snd (⟨_,_⟩₀ {Γ = Δ} {A = A} (σ ∘₀ (γ , γ∙)) (t [ γ , γ∙ ]Tm₀))))
+  ⟨⟩-∘₀ {Δ = Δ} {A = A} σ t (γ° , γ∙) =
+    sym (ΣPathP-subst (λ x → ⌞ ((Δ ▷ᵍ A) ∙) x ⌟)
+      (sym (⟨⟩-∘ₘ (σ °) (t °) γ°))
+      (snd (⟨_,_⟩₀ {Γ = Δ} {A = A} (σ ∘₀ (γ° , γ∙)) (t [ γ° , γ∙ ]Tm₀))))
 
   liftᵍ : {Γ Δ : GluCtx} {A : GluTy}
     → GluSub Γ Δ → GluSub (Γ ▷ᵍ A) (Δ ▷ᵍ A)
@@ -267,7 +266,7 @@ module DPRLR.Gluing.LogicalRelations.Substitution
 
   p-⟨⟩ᵍ : {Γ Δ : GluCtx} {A : GluTy}
     (σ : GluSub Γ Δ) (t : GluTm Γ A) → pᵍ {A = A} ∘ᵍ ⟨ σ , t ⟩ᵍ ≡ σ
-  p-⟨⟩ᵍ {Δ = Δ} {A = A} σ t = GluSub-ext (p-⟨⟩ₘ (GluSub.σ° σ) (GluTm.M° t)) λ γ →
+  p-⟨⟩ᵍ {Δ = Δ} {A = A} σ t = GluSub-ext (p-⟨⟩ₘ (σ °) (t °)) λ γ →
       (pᵍ {Δ} {A} ∘ᵍ ⟨ σ , t ⟩ᵍ) ∘₀ γ
     ≡⟨ ∘-assoc₀ (pᵍ {Δ} {A}) ⟨ σ , t ⟩ᵍ γ ⟩
       pᵍ {Δ} {A} ∘₀ (⟨ σ , t ⟩ᵍ ∘₀ γ)
@@ -279,7 +278,7 @@ module DPRLR.Gluing.LogicalRelations.Substitution
 
   q-⟨⟩ᵍ : {Γ Δ : GluCtx} {A : GluTy}
     (σ : GluSub Γ Δ) (t : GluTm Γ A) → qᵍ {Δ} {A} [ ⟨ σ , t ⟩ᵍ ]Tmᵍ ≡ t
-  q-⟨⟩ᵍ {Δ = Δ} {A = A} σ t = GluTm-ext (q-⟨⟩ₘ (GluSub.σ° σ) (GluTm.M° t)) λ γ →
+  q-⟨⟩ᵍ {Δ = Δ} {A = A} σ t = GluTm-ext (q-⟨⟩ₘ (σ °) (t °)) λ γ →
       (qᵍ {Δ} {A} [ ⟨ σ , t ⟩ᵍ ]Tmᵍ) [ γ ]Tm₀
     ≡⟨ Tm-∘₀ (qᵍ {Δ} {A}) ⟨ σ , t ⟩ᵍ γ ⟩
       qᵍ {Δ} {A} [ ⟨ σ , t ⟩ᵍ ∘₀ γ ]Tm₀
@@ -305,7 +304,7 @@ module DPRLR.Gluing.LogicalRelations.Substitution
     (σ : GluSub Γ Δ) (t : GluTm Γ A) (ρ : GluSub Θ Γ)
     → ⟨ σ , t ⟩ᵍ ∘ᵍ ρ ≡ ⟨ σ ∘ᵍ ρ , t [ ρ ]Tmᵍ ⟩ᵍ
   ⟨⟩-∘ᵍ {Δ = Δ} {A = A} σ t ρ =
-    GluSub-ext (⟨⟩-∘ₘ (GluSub.σ° σ) (GluTm.M° t) (GluSub.σ° ρ)) λ γ →
+    GluSub-ext (⟨⟩-∘ₘ (σ °) (t °) (ρ °)) λ γ →
         (⟨ σ , t ⟩ᵍ ∘ᵍ ρ) ∘₀ γ
       ≡⟨ ∘-assoc₀ ⟨ σ , t ⟩ᵍ ρ γ ⟩
         ⟨ σ , t ⟩ᵍ ∘₀ (ρ ∘₀ γ)

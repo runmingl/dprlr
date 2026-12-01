@@ -40,10 +40,10 @@ Iso.rightInv hom-funExt⁻-Iso _ =
 Iso.leftInv hom-funExt⁻-Iso _ =
   refl
 
-hom-funExt⁻≃ :
+hom-funExt≃ :
   {f g : (x : A) → B x}
   → (f ≤ g) ≃ ((x : A) → f x ≤ g x)
-hom-funExt⁻≃ =
+hom-funExt≃ =
   isoToEquiv hom-funExt⁻-Iso
 
 HomPΠ-funExt⁻ :
@@ -59,7 +59,7 @@ HomPΠ-funExt⁻ q i =
   , (λ j → q .snd .fst j i)
   , (λ j → q .snd .snd j i)
 
-HomPΠ :
+HomPΠ-funExt :
   {P : A → X → Type ℓP}
   {x y : A}
   {h : x ≤ y}
@@ -67,7 +67,21 @@ HomPΠ :
   {v : (i : X) → P y i}
   → ((i : X) → (λ a → P a i) ⊢ u i ≤[ h ] v i)
   → (λ a → (i : X) → P a i) ⊢ u ≤[ h ] v
-HomPΠ q =
+HomPΠ-funExt q =
   (λ j i → q i .fst j)
   , (λ j i → q i .snd .fst j)
   , (λ j i → q i .snd .snd j)
+
+HomPΠ-funExt≃ :
+  {P : A → X → Type ℓP}
+  {x y : A}
+  {h : x ≤ y}
+  {u : (i : X) → P x i}
+  {v : (i : X) → P y i}
+  → ((i : X) → (λ a → P a i) ⊢ u i ≤[ h ] v i)
+    ≃ ((λ a → (i : X) → P a i) ⊢ u ≤[ h ] v)
+HomPΠ-funExt≃ {P = P} {h = h} = isoToEquiv (iso
+  (HomPΠ-funExt {P = P} {h = h})
+  (HomPΠ-funExt⁻ {P = P} {h = h})
+  (λ _ → refl)
+  (λ _ → refl))
