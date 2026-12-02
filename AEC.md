@@ -161,14 +161,14 @@ Successful exit without errors is the typechecking criterion. It should take abo
 |  | their substitution laws | [`APP[]`, `LAM[]`](DPRLR/Gluing/LogicalRelations/Function.agda) |  |
 | **Section 3.3.3 — Glued Functions Respect the Directed Quotient** | function $\beta$ reduction | [`FUN-preserves-β`](DPRLR/Gluing/LogicalRelations/Function.agda) |  |
 |  | function $\eta$ reduction | [`FUN-preserves-η`](DPRLR/Gluing/LogicalRelations/Function.agda) |  |
-| **Section 3.4 — Semantics of Booleans (and Canonicity)** | $\mathsf{BOOL}$ | [`BOOL`](DPRLR/Gluing/LogicalRelations/Bool.agda) |  |
+| **Section 3.4 — Semantics of Booleans** | $\mathsf{BOOL}$ | [`BOOL`](DPRLR/Gluing/LogicalRelations/Bool.agda) |  |
 |  | $\mathsf{TRUE}$ | [`TRUE`](DPRLR/Gluing/LogicalRelations/Bool.agda) |  |
 |  | $\mathsf{FALSE}$ | [`FALSE`](DPRLR/Gluing/LogicalRelations/Bool.agda) |  |
 |  | $\mathsf{IF}$ | [`IF`](DPRLR/Gluing/LogicalRelations/Bool.agda) |  |
 |  | substitution laws for $\mathsf{TRUE},\mathsf{FALSE},\mathsf{IF}$ | [`TRUE[]`, `FALSE[]`, `IF[]`](DPRLR/Gluing/LogicalRelations/Bool.agda) |  |
 |  | Boolean $\beta$ reductions | [`IF-preserves-β-true`](DPRLR/Gluing/LogicalRelations/Bool.agda), [`IF-preserves-β-false`](DPRLR/Gluing/LogicalRelations/Bool.agda) |  |
 | **Lemma 3.10 — Contravariance of representables** | $x\mapsto x\leq_X x'$ | [`representable-isContravariant`](DPRLR/Simplicial/Contravariant.agda) |  |
-| **Section 3.4.1 — Canonicity via the Fundamental Theorem of Logical Relations** | gluing model $\mathcal G$ | [`GluingCwF`](DPRLR/Gluing/GluingModel.agda) |  |
+| **Section 3.5 — Canonicity via the Fundamental Theorem of Logical Relations** | gluing model $\mathcal G$ | [`GluingCwF`](DPRLR/Gluing/GluingModel.agda) |  |
 |  | section $\llbracket - \rrbracket:\mathcal I\to\mathcal G$ | [`ftlr-section`](DPRLR/Gluing/FTLR.agda) |  |
 | **Corollary 3.11 — Directed Boolean canonicity** | $\sum_{b:\{0,1\}}M\leq\ulcorner b\urcorner$ | [`bool-canonicityᴾ`](DPRLR/Gluing/FTLR.agda) |  |
 | **Definition 4.1 — Discrete type** | $\mathrm{isDiscrete}(X)$ | [`isDiscrete`](DPRLR/Simplicial/Discrete.agda) |  |

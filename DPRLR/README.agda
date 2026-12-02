@@ -156,7 +156,7 @@ import DPRLR.Gluing.LogicalRelations.Function using
 import DPRLR.Gluing.LogicalRelations.Function using
   ( FUN-preserves-β ; FUN-preserves-η )
 
-{- Section 3.4 — Semantics of Booleans ( and Canonicity ). -}
+{- Section 3.4 — Semantics of Booleans. -}
 import DPRLR.Gluing.LogicalRelations.Bool using
   ( BOOL
   ; TRUE ; FALSE ; IF
@@ -167,7 +167,7 @@ import DPRLR.Gluing.LogicalRelations.Bool using
 import DPRLR.Simplicial.Contravariant using
   ( representable-isContravariant )
 
-{- Section 3.4.1 — Canonicity via the Fundamental Theorem of Logical Relations.
+{- Section 3.5 — Canonicity via the Fundamental Theorem of Logical Relations.
    GluingModel packages the structure used by FTLR. -}
 import DPRLR.Gluing.GluingModel using
   ( GluingCwF )
